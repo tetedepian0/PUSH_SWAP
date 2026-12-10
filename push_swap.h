@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 11:26:16 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/10 17:10:49 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/10 17:46:03 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,5 +49,6 @@ void	free_stack(t_stack *stack);
 void	*error_handler();
 
 int	parsing(int	ac, char **av); //check in this order: bench -> strat -> int
+long int	ft_atol(const char *nptr);
 
 #endif
