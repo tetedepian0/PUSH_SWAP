@@ -29,7 +29,8 @@ fclean: clean
 re: fclean all
 
 run: $(NAME)
-		chmod +x $(NAME)
-		./$(NAME)
+		$(CC) $(CFLAFGS) main.c -L. -push_swap -o a.out
+		./a.out
+		rm -f a.out
 
 .PHONY: all clean fclean re run
