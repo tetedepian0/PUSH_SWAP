@@ -31,8 +31,8 @@ int		add_end_node_stack(t_stack stack, t_node node);
 int		compute_disorder(t_stack stack);
 
 
-void	*herror_handeler();
+void	*error_handler();
 
-
+int	parsing(int	ac, char **av); //check in this order: bench -> strat -> int
 
 #endif
