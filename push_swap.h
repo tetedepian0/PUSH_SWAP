@@ -11,12 +11,28 @@ typedef struct s_node
 
 typedef struct s_stack
 {
-	t_node	first;
-	t_node	last;
+	t_node	*first;
+	t_node	*last;
 } t_stack;
 
-int	compute_disorder(t_stack stack);
-int get_size_lst(t_stack stack);
-t_node	new_node(int number);
+//		nodes:
+int 	get_size_lst(t_stack stack);
+void	set_number(t_node *node, int number);
+t_node	*get_next(t_node *node);
+void	set_next(t_node *node, t_node *next);
+t_node	*new_node(int number);
+
+//		stacks:
+t_stack	*create_stack();
+t_node	*get_first_node_stack(t_stack stack);
+int		add_first_node_stack(t_stack stack, t_node node);
+t_node	*get_last_node_stack(t_stack stack);
+int		add_end_node_stack(t_stack stack, t_node node);
+int		compute_disorder(t_stack stack);
+
+
+void	*herror_handeler();
+
+
 
 #endif

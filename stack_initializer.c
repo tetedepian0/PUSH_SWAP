@@ -6,7 +6,7 @@
 /*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:46:24 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/09 14:16:54 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/10 11:09:50 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ void	set_next(t_node *node, t_node *next)
 t_node	*new_node(int number)
 {
 	t_node *new;
-	
+
 	new = malloc(sizeof(t_node));
 	if (!new)
 		return(herror_handeler());
