@@ -6,7 +6,7 @@
 /*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 11:26:16 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/10 15:00:08 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/10 17:10:49 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,9 +46,8 @@ int		compute_disorder(t_stack stack);
 void	free_node(t_node *node);
 void	free_stack(t_stack *stack);
 
-// 		herror
-void	*herror_handeler();
+void	*error_handler();
 
-
+int	parsing(int	ac, char **av); //check in this order: bench -> strat -> int
 
 #endif
