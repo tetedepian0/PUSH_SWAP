@@ -6,12 +6,12 @@
 /*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:33:58 by emmrober          #+#    #+#             */
-/*   Updated: 2026/12/12 18:00:05 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/12/12 18:13:56 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-//create stack b in .h
+//create stack b in .h || **
 void	sa(t_stack_a *stack_a)
 {
 	t_node_a	*node;
