@@ -6,29 +6,29 @@
 /*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:33:58 by emmrober          #+#    #+#             */
-/*   Updated: 2026/12/12 18:13:56 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/12/13 19:48:29 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-//create stack b in .h || **
-void	sa(t_stack_a *stack_a)
+
+void	sa(t_stack *a)
 {
-	t_node_a	*node;
-	int		val_1;
-	int		val_2;
-	
-	if (!stack_a->first || stack_a->first->next == NULL)
+	int	tmp;
+
+	if (!a->first || !a->first->next)
 		return ;
-	node = stack_a->first;
-	val_1 = get_number(node);
-	node = node->next;
-	val_2 = get_number(node);
-	set_number(node, val_1);
-	set_number(stack_a->first, val_2);
+	tmp = get_number(a->first);
+	a->first->number = get_number(a->first->next->number);
+	a->first->next->number = tmp;
+
+	tmp = get_number(a->first);
+	set_number(a->first, get_number(a->first->next->number));
+	set_number(a->first->next, tmp);
+
 }
 
-void	sb(t_stack_b *stack_b)
+void	sb(t_stack *b)
 {
 	t_node_b	*node;
 	int		val_1;
