@@ -6,7 +6,7 @@
 /*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:43:14 by emmrober          #+#    #+#             */
-/*   Updated: 2026/12/10 18:36:17 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/12/12 18:34:20 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,7 +77,7 @@ int	parsing(int	ac, char **av, int *strat, int *bench)
 	
 	y = 1;
 	if (ac < 2)
-		return (rien);
+		return (); // rien ?
 	if (y < ac && is_bench(av[y], bench) > 0)
 		y++;
 	if (y < ac && is_strategy(av[y], strat) > 0)

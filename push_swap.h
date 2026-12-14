@@ -6,7 +6,7 @@
 /*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 11:26:16 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/10 22:46:18 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/14 12:04:34 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,13 +47,16 @@ void	write_stack(t_stack	*stack);
 void	write_node(t_node node);
 int		compute_disorder(t_stack stack);
 
-//	 	free stack and node
+//		rules:
+
+
+// 	free stack and node
 void	free_node(t_node *node);
 int		free_stack(t_stack *stack);
 
 void	*error_handler();
 
-int	parsing(int	ac, char **av); //check in this order: bench -> strat -> int
+int			parsing(int	ac, char **av); //check in this order: bench -> strat -> int
 long int	ft_atol(const char *nptr);
 
 #endif
