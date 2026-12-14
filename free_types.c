@@ -6,7 +6,7 @@
 /*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 13:55:18 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/10 15:01:31 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/10 19:01:40 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,4 +30,5 @@ int	free_stack(t_stack *stack)
 		stack = stack->first->next;
 		free_node(node_to_free);
 	}
+	return (1);
 }

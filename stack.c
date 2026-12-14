@@ -6,7 +6,7 @@
 /*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 11:26:13 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/10 13:54:53 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/10 19:09:43 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,10 +18,8 @@ t_stack	*create_stack()
 	new_stack = malloc(sizeof(t_stack));
 	if (!new_stack)
 		return(NULL);
-	if (!add_first_node_stack(new_stack, NULL))
-		return(free_stac(new_stack));
-	if (!add_last_node_stack(new_stack, NULL))
-		return(free_stac(new_stack));
+	(void)add_first_node_stack(new_stack, NULL);
+	(void)add_last_node_stack(new_stack, NULL);
 	return (new_stack);
 }
 t_node	*get_first_node_stack(t_stack stack)
@@ -33,7 +31,7 @@ t_node	*get_first_node_stack(t_stack stack)
 int		add_first_node_stack(t_stack *stack, t_node *node)
 {
 	t_stack	*old;
-	
+
 	if(!stack)
 		return(0);
 	if(!stack->first)

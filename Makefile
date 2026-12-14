@@ -2,7 +2,16 @@ NAME = push_swap
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 LIBFT = libft/libft.a
-SRCS =	main.c
+SRCS =\
+		main.c\
+		disorder.c\
+		error_handler.c\
+		node.c\
+		free_types.c\
+		parsing.c\
+		pstring_to_stack.c\
+		stack.c\
+		utils.c
 
 OBJS= $(SRC:.c=.o)
 
@@ -29,8 +38,8 @@ fclean: clean
 re: fclean all
 
 run: $(NAME)
-		$(CC) $(CFLAFGS) main.c -L. -push_swap -o a.out
-		./a.out
-		rm -f a.out
+		$(CC) $(CFLAFGS) main.c -L. -LIBFT/libft.a push_swap -o a.out
+		./a.out 
+		
 
 .PHONY: all clean fclean re run
