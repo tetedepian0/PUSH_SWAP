@@ -6,7 +6,7 @@
 /*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 11:26:13 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/10 19:09:43 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/14 13:31:19 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,20 +15,28 @@
 t_stack	*create_stack()
 {
 	t_stack	*new_stack;
+
 	new_stack = malloc(sizeof(t_stack));
 	if (!new_stack)
 		return(NULL);
-	(void)add_first_node_stack(new_stack, NULL);
+	(void)add_first_node(new_stack, NULL);
 	(void)add_last_node_stack(new_stack, NULL);
 	return (new_stack);
 }
-t_node	*get_first_node_stack(t_stack stack)
+
+t_node	*steal_first_node(t_stack *stack)
 {
-	if(stack.first)
-		return(stack.first);
-	return (NULL);
+	t_node *node;
+	
+	node = stack->first;
+	if (!node)
+		return (NULL);
+	stack->first == stack->first->next;
+	stack->last->next = stack->first;
+	return (node);
 }
-int		add_first_node_stack(t_stack *stack, t_node *node)
+
+int		add_first_node(t_stack *stack, t_node *node)
 {
 	t_stack	*old;
 
@@ -49,14 +57,7 @@ int		add_first_node_stack(t_stack *stack, t_node *node)
 	return (1);
 }
 
-t_node	*get_last_node_stack(t_stack stack)
-{
-	if(stack.last)
-		return(stack.last);
-	return (NULL);
-}
-
-int		add_end_node_stack(t_stack *stack, t_node *node)
+int		add_end_node(t_stack *stack, t_node *node)
 {
 	if(!stack)
 		return(0);

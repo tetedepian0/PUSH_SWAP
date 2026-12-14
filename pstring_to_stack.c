@@ -6,7 +6,7 @@
 /*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:31:55 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/14 12:00:11 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/14 13:31:19 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ t_stack	*pstring_to_stack(char	**p_string, int argc)
 	i_str = (size_t)-1;
 	while(++i_str < argc)
 	{
-		if(!add_end_node_stack(stack, new_node(ft_atoi(p_string[i_str]))))
+		if(!add_end_node(stack, new_node(ft_atoi(p_string[i_str]))))
 			return (free_stack(stack));
 	}
 	return(stack);
