@@ -6,7 +6,6 @@ SRCS =\
 		main.c\
 		disorder.c\
 		error_handler.c\
-		node.c\
 		free_types.c\
 		parsing.c\
 		conv_stack.c\

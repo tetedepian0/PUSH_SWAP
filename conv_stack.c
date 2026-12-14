@@ -3,14 +3,26 @@
 /*                                                        :::      ::::::::   */
 /*   conv_stack.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:31:55 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/14 18:10:01 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/14 19:16:13 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+t_stack	*create_stack()
+{
+	t_stack	*new_stack;
+
+	new_stack = malloc(sizeof(t_stack));
+	if (!new_stack)
+		return(NULL);
+	new_stack->first = NULL;
+	new_stack->last = NULL;
+	return (new_stack);
+}
 
 t_stack	*conv_stack(char	**p_string, int argc)
 {
@@ -22,7 +34,6 @@ t_stack	*conv_stack(char	**p_string, int argc)
 	if (!p_string || !*p_string)
 		return(error_handler());
 	stack = malloc(sizeof(t_stack));
-	write(1, "	new stack done", 15);
 	if (!stack)
 		return (error_handler());
 	stack->first = NULL;
@@ -32,7 +43,6 @@ t_stack	*conv_stack(char	**p_string, int argc)
 	{
 		node_number = ft_atoi(p_string[i_str]);
 		b_node = add_end_node(stack, new_node(node_number));
-		write(1, "	new node done", 15);
 		if(!b_node && free_stack(stack))
 			return (NULL);
 	}

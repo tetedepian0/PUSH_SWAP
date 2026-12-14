@@ -2,6 +2,6 @@
 
 void	*error_handler()
 {
-	write(2, "Error", 5);
+	write(2, "Error\n", 6);
 	return(NULL);
 }

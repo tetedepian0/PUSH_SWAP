@@ -3,25 +3,25 @@
 /*                                                        :::      ::::::::   */
 /*   stack.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 11:26:13 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/14 17:42:53 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/14 19:16:24 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-t_stack	*create_stack()
+t_node	*new_node(int number)
 {
-	t_stack	*new_stack;
-
-	new_stack = malloc(sizeof(t_stack));
-	if (!new_stack)
-		return(NULL);
-	new_stack->first = NULL;
-	new_stack->last = NULL;
-	return (new_stack);
+	t_node *new;
+	
+	new = malloc(sizeof(t_node));
+	if (!new)
+		return(error_handler());
+	new->number = number;
+	new->next = NULL;
+	return(new);
 }
 
 t_node	*steal_first_node(t_stack *stack)
