@@ -9,9 +9,13 @@ SRCS =\
 		node.c\
 		free_types.c\
 		parsing.c\
-		pstring_to_stack.c\
+		conv_stack.c\
 		stack.c\
-		utils.c
+		utils.c\
+		rules_s_p.c\
+		rules_r.c\
+		rules_rr.c
+
 
 OBJS= $(SRC:.c=.o)
 
@@ -37,9 +41,9 @@ fclean: clean
 
 re: fclean all
 
+#$(CFLAFGS) 
 run: $(NAME)
-		$(CC) $(CFLAFGS) main.c -L. -LIBFT/libft.a push_swap -o a.out
-		./a.out 
-		
+		$(CC) -g3 $(SRCS) -L. libft/libft.a -o a.out 
+		valgrind ./a.out 1 2 3 4 5
 
 .PHONY: all clean fclean re run

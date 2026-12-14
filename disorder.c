@@ -6,7 +6,7 @@
 /*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 12:25:49 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/10 22:46:30 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/14 14:19:24 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,12 +20,12 @@ int	compute_disorder(t_stack stack)
 
 	mistakes = 0;
 	total_pairs = 0;
-	if (!get_first_node_stack(stack) || !get_last_node_stack(stack))
+	if (!stack.first || !stack.last)
 		return (0);
-	start = get_first(stack);
-	while(get_next(start) != get_first(stack))
+	start = stack.first;
+	while(start->next != stack.first)
 	{
-		if (get_number(start) > get_number(get_next(start)))
+		if (start->number > start->next->number)
 			mistakes++;
 		total_pairs++;
 	}

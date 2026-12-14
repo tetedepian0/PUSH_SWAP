@@ -1,39 +1,45 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   pstring_to_stack.c                                 :+:      :+:    :+:   */
+/*   conv_stack.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:31:55 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/14 13:31:19 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/14 18:10:01 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-
-
-t_stack	*pstring_to_stack(char	**p_string, int argc)
+t_stack	*conv_stack(char	**p_string, int argc)
 {
 	t_stack	*stack;
 	size_t		i_str;
+	int			b_node;
+	int			node_number;
 	
 	if (!p_string || !*p_string)
 		return(error_handler());
 	stack = malloc(sizeof(t_stack));
+	write(1, "	new stack done", 15);
 	if (!stack)
 		return (error_handler());
+	stack->first = NULL;
+	stack->last = NULL;
 	i_str = (size_t)-1;
-	while(++i_str < argc)
+	while(++i_str < argc - 1)
 	{
-		if(!add_end_node(stack, new_node(ft_atoi(p_string[i_str]))))
-			return (free_stack(stack));
+		node_number = ft_atoi(p_string[i_str]);
+		b_node = add_end_node(stack, new_node(node_number));
+		write(1, "	new node done", 15);
+		if(!b_node && free_stack(stack))
+			return (NULL);
 	}
 	return(stack);
 }
 
-void	write_stack(t_stack	*stack)
+int	write_stack(t_stack	*stack)
 {
 	t_node	*cursor;
 
@@ -43,12 +49,15 @@ void	write_stack(t_stack	*stack)
 		return (0);
 	cursor = stack->first;
 	write_node(*cursor);
+	if (!cursor)
+		return (1);
 	cursor = cursor->next;
 	while(cursor != stack->last->next)
 	{
 		write_node(*cursor);
 		cursor = cursor->next;
 	}
+	return (1);
 }
 
 void	write_node(t_node node)
@@ -56,5 +65,7 @@ void	write_node(t_node node)
 	char	*nb;
 
 	nb = ft_itoa(node.number);
-	write(1, nb, sizeof(nb));
+	write(1, nb, ft_strlen(nb));
+	write(1, "\n", 1);
+	free(nb);
 }

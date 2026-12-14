@@ -3,12 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:43:14 by emmrober          #+#    #+#             */
-/*   Updated: 2026/12/12 18:34:20 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/12/14 14:34:41 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "push_swap.h"
 
 static int	is_strategy(char *str, int *strat)
 {
@@ -30,7 +32,7 @@ static int	is_bench(char *str, int *bench)
 	return (*bench);
 }
 
-static int	str_is_int(char *str)
+static int	str_is_int(char *av)
 {
 	int	x;
 
@@ -48,9 +50,9 @@ static int	str_is_int(char *str)
 
 static int	is_int(int ac, char **av)
 {
-	int	y;
-	int	x;
-	int	ln;
+	int		y;
+	int		x;
+	long	ln;
 	
 	y = 0;
 	while (y < ac)
@@ -77,14 +79,14 @@ int	parsing(int	ac, char **av, int *strat, int *bench)
 	
 	y = 1;
 	if (ac < 2)
-		return (); // rien ?
+		return (0); // rien ?
 	if (y < ac && is_bench(av[y], bench) > 0)
 		y++;
 	if (y < ac && is_strategy(av[y], strat) > 0)
 		y++;
 	if (is_int(ac - y, &av[y]) == 0)
 	{
-		(void )error_handler();
+		(void)error_handler();
 		return (0);
 	}
 	return (1);

@@ -6,7 +6,7 @@
 /*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 11:26:13 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/14 13:31:19 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/14 17:42:53 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,8 @@ t_stack	*create_stack()
 	new_stack = malloc(sizeof(t_stack));
 	if (!new_stack)
 		return(NULL);
-	(void)add_first_node(new_stack, NULL);
-	(void)add_last_node_stack(new_stack, NULL);
+	new_stack->first = NULL;
+	new_stack->last = NULL;
 	return (new_stack);
 }
 
@@ -31,20 +31,22 @@ t_node	*steal_first_node(t_stack *stack)
 	node = stack->first;
 	if (!node)
 		return (NULL);
-	stack->first == stack->first->next;
+	stack->first = stack->first->next;
 	stack->last->next = stack->first;
+	node->next = NULL;
 	return (node);
 }
 
 int		add_first_node(t_stack *stack, t_node *node)
 {
-	t_stack	*old;
+	t_node	*old;
 
 	if(!stack)
 		return(0);
 	if(!stack->first)
 	{		
 		stack->first = node;
+		node->next = node;
 		stack->last = node;
 	}
 	else
@@ -64,12 +66,14 @@ int		add_end_node(t_stack *stack, t_node *node)
 	if(!stack->first)
 	{
 		stack->first = node;
+		stack->first->next = node;
 		stack->last = node;
 	}
 	else
 	{
+		stack->last->next = node;
+		node->next = stack->first;
 		stack->last = node;
-		stack->last->next = stack->first;		
 	}
 	return (1);
 }
