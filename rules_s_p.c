@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   rules_s_p.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:33:58 by emmrober          #+#    #+#             */
-/*   Updated: 2026/12/13 19:48:29 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/12/14 13:33:57 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,44 +18,39 @@ void	sa(t_stack *a)
 
 	if (!a->first || !a->first->next)
 		return ;
-	tmp = get_number(a->first);
-	a->first->number = get_number(a->first->next->number);
+	tmp = a->first->number;	
+	a->first->number = a->first->next->number;
 	a->first->next->number = tmp;
-
-	tmp = get_number(a->first);
-	set_number(a->first, get_number(a->first->next->number));
-	set_number(a->first->next, tmp);
-
 }
 
 void	sb(t_stack *b)
 {
-	t_node_b	*node;
-	int		val_1;
-	int		val_2;
-	
-	if (!stack_b->first || stack_b->first->next == NULL)
+	int	tmp;
+
+	if (!b->first || !b->first->next)
 		return ;
-	node = stack_b->first;
-	val_1 = get_number(node);
-	node = node->next;
-	val_2 = get_number(node);
-	set_number(node, val_1);
-	set_number(stack_b->first, val_2);
+	tmp = b->first->number;	
+	b->first->number = b->first->next->number;
+	b->first->next->number = tmp;
 }
 
-void	ss(t_stack_a *stack, t_stack_b *stack)
+void	ss(t_stack *a, t_stack *b)
 {
-	sa(stack_a);
-	sb(stack_b);
+	sa(a);
+	sb(b);
+	return ;
 }
 
-void	pa()
+void	pa(t_stack *b, t_stack *a)
 {
-
+	if (!b || !b->first)
+		return ;
+	add_first_node(a,steal_first_node(b));
 }
 
-void	pb()
+void	pb(t_stack *a, t_stack *b)
 {
-
+	if (!a || !a->first)
+		return ;
+	add_first_node(b,steal_first_node(a));
 }
