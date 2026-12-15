@@ -6,7 +6,7 @@
 /*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 11:26:13 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/14 19:16:24 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/12/15 15:49:17 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ t_node	*new_node(int number)
 	
 	new = malloc(sizeof(t_node));
 	if (!new)
-		return(error_handler());
+		return(NULL);
 	new->number = number;
 	new->next = NULL;
 	return(new);

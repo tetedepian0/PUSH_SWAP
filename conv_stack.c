@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   conv_stack.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:31:55 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/15 12:52:56 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/15 15:49:50 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ t_stack	*conv_stack(char	**p_string, int argc)
 		return(error_handler());
 	stack = malloc(sizeof(t_stack));
 	if (!stack)
-		return (error_handler());
+		return (NULL);
 	stack->first = NULL;
 	stack->last = NULL;
 	i_str = (size_t)-1;
