@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:43:14 by emmrober          #+#    #+#             */
-/*   Updated: 2026/12/15 15:46:56 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:02:38 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 static void	is_strategy(char *str, t_args *args)
 {

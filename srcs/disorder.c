@@ -6,11 +6,11 @@
 /*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 12:25:49 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/14 14:19:24 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:02:38 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 int	compute_disorder(t_stack stack)
 {
