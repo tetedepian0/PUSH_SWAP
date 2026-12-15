@@ -6,7 +6,7 @@
 /*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:43:14 by emmrober          #+#    #+#             */
-/*   Updated: 2026/12/15 15:46:56 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:47:27 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,16 @@ static void	is_bench(char *str, t_args *args)
 		args->bench = 1;
 }
 
+void	print_prompt(int ac, char **av) // if no int, give the prompt back
+{
+	while (ac--)
+	{
+		ft_putstr_fd(*av++, 2);
+		if (ac)
+			ft_putchar_fd(' ', 2);
+	}
+	ft_putchar_fd('\n', 2);
+}
 
 // static int	is_int(char *str)
 // {
@@ -55,30 +65,25 @@ static void	is_bench(char *str, t_args *args)
 // 	}
 // 	return (1);
 // }
-
-void	print_prompt(int ac, char **av) // if no int, give the prompt back
+static int	is_int()
 {
-	while (ac--)
-	{
-		ft_putstr_fd(*av++, 2);
-		if (ac)
-			ft_putchar_fd(' ', 2);
-	}
-	ft_putchar_fd('\n', 2);
+	
 }
 
-int	parsing(int	ac, char **av, int *strat, int *bench)
+int	parsing(int	ac, char **av)
 {
 	int	y;
 	t_args	*args;
+	
 	args = malloc(sizeof(t_args));
 	if (!args)
 		return (0);
 	y = 1;
 	while (y < ac)
 	{
-		is_strategy(av[y], args)
-		is_bench(char *str, args)
+		is_strategy(av[y], args);
+		is_bench(av[y], args);
+		y++;
 	}
 	return (1);
 }
