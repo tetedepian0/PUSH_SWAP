@@ -43,6 +43,6 @@ re: fclean all
 #$(CFLAFGS) 
 run: $(NAME)
 		$(CC) -g3 $(SRCS) -L. libft/libft.a -o a.out 
-		valgrind ./a.out 1 2 3 4 5
+		valgrind ./a.out "1 2 3 4 5"
 
 .PHONY: all clean fclean re run

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:43:14 by emmrober          #+#    #+#             */
-/*   Updated: 2026/12/14 14:34:41 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/15 13:50:26 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,13 +73,23 @@ static int	is_int(int ac, char **av)
 	return (1);
 }
 
+void	print_prompt(int ac, char **av)
+{
+	while (ac--)
+	{
+		ft_putstr_fd(*av++, 2);
+		if (ac)
+			ft_putchar_fd(' ', 2);
+	}
+	ft_putchar_fd('\n', 2);
+}
+
 int	parsing(int	ac, char **av, int *strat, int *bench)
 {
 	int	y;
 	
 	y = 1;
-	if (ac < 2)
-		return (0); // rien ?
+	print_prompt(ac, av);
 	if (y < ac && is_bench(av[y], bench) > 0)
 		y++;
 	if (y < ac && is_strategy(av[y], strat) > 0)
