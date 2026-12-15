@@ -6,40 +6,49 @@
 /*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:01:11 by emmrober          #+#    #+#             */
-/*   Updated: 2026/12/14 13:54:46 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/15 13:31:12 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	rra(t_stack *a)
+int	rra(t_stack *a, int bench)
 {
 	t_node	*tmp;
 
 	if (!a || !a->first)
-		return ;
+		return (0);
 	tmp = a->first;
 	while (tmp->next != a->last)
 		tmp = tmp->next;
 	a->first = a->last;
 	a->last = tmp;
+	if (bench)
+		return (write(1, "rra\n", 4));
+	return (1);
 }
 
-void	rrb(t_stack *b)
+int	rrb(t_stack *b, int bench)
 {
 	t_node	*tmp;
 
 	if (!b || !b->first)
-		return ;
+		return (0);
 	tmp = b->first;
 	while (tmp->next != b->last)
 		tmp = tmp->next;
 	b->first = b->last;
 	b->last = tmp;
+	if (bench)
+		return (write(1, "rrb\n", 4));
+	return (1);
 }
 
-void	rrr(t_stack *a, t_stack *b)
+int	rrr(t_stack *a, t_stack *b, int bench)
 {
-	rra(a);
-	rrb(b);
+	if (!(!rra(a, 0) || !rrb(b, 0)))
+		return (0);
+	if (bench)
+		return (write(1, "rrr\n", 4));
+	return (1);
 }

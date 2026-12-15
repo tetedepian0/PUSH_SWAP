@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 11:26:16 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/14 19:17:33 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/12/15 13:54:59 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,27 +32,28 @@ typedef struct s_stack
 
 //		node:
 t_node		*new_node(int number);
-t_node		*steal_first_node(t_stack *stack);
+
+//		stack:
 int			add_first_node(t_stack *stack, t_node *node);
 int			add_end_node(t_stack *stack, t_node *node);
-//		stack:
+t_node		*steal_first_node(t_stack *stack);
 t_stack		*create_stack();
 t_stack		*conv_stack(char	**p_string, int argc);
 int			write_stack(t_stack	*stack);
 void		write_node(t_node node);
 
 //		rules:
-void		sa(t_stack *a);
-void		sb(t_stack *b);
-void		ss(t_stack *a, t_stack *b);
-void		pa(t_stack *b, t_stack *a);
-void		pb(t_stack *a, t_stack *b);
-void		ra(t_stack *a);
-void		rb(t_stack *b);
-void		rr(t_stack *a, t_stack *b);
-void		rra(t_stack *a);
-void		rrb(t_stack *b);
-void		rrr(t_stack *a, t_stack *b);
+int			sa(t_stack *a, int bench);
+int			sb(t_stack *b, int bench);
+int			ss(t_stack *a, t_stack *b, int bench);
+int			pa(t_stack *a, t_stack *b, int bench);
+int			pb(t_stack *a, t_stack *b, int bench);
+int			ra(t_stack *a, int bench);
+int			rb(t_stack *b, int bench);
+int			rr(t_stack *a, t_stack *b, int bench);
+int			rra(t_stack *a, int bench);
+int			rrb(t_stack *b, int bench);
+int			rrr(t_stack *a, t_stack *b, int bench);
 
 // 	free stack and node
 void		free_node(t_node *node);
@@ -63,5 +64,9 @@ void		*error_handler();
 
 int			parsing(int	ac, char **av, int *strat, int *bench); //check in this order: bench -> strat -> int
 long int	ft_atol(const char *nptr);
+int			move_stack(char *strategy, int benchmark_mode, t_stack *a, t_stack *b);
+
+//	utils
+int	ft_strcmp(char *s1, char *s2);
 
 #endif

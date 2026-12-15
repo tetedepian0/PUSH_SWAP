@@ -44,5 +44,6 @@ re: fclean all
 run: $(NAME)
 		$(CC) -g3 $(SRCS) -L. libft/libft.a -o a.out 
 		valgrind ./a.out 1 2 3 4 5
+		./a.out 1 2 3 4 5
 
 .PHONY: all clean fclean re run

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   conv_stack.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:31:55 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/14 19:16:13 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/12/15 12:52:56 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,12 +58,14 @@ int	write_stack(t_stack	*stack)
 	if (!stack->first)
 		return (0);
 	cursor = stack->first;
+	write(1,"\t", 1);
 	write_node(*cursor);
 	if (!cursor)
 		return (1);
 	cursor = cursor->next;
 	while(cursor != stack->last->next)
 	{
+		write(1,"\t", 1);
 		write_node(*cursor);
 		cursor = cursor->next;
 	}

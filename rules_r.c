@@ -6,30 +6,39 @@
 /*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:00:10 by emmrober          #+#    #+#             */
-/*   Updated: 2026/12/14 13:46:21 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/15 13:35:55 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	ra(t_stack *a)
+int	ra(t_stack *a, int bench)
 {
 	if (!a || !a->first)
-		return ;
+		return (0);
 	a->first = a->first->next;
 	a->last = a->last->next;
+	if (bench)
+		return (write(1,"ra\n", 3) != 0);
+	return (1);
 }
 
-void	rb(t_stack *b)
+int	rb(t_stack *b, int bench)
 {
 	if (!b || !b->first)
-		return ;
+		return(0) ;
 	b->first = b->first->next;
 	b->last = b->last->next;
+	if (bench)
+		return (write(1,"rb\n", 3) != 0);
+	return (1);
 }
 
-void	rr(t_stack *a, t_stack *b)
+int	rr(t_stack *a, t_stack *b, int bench)	//TODO if one of thoes is done but the other not ... what's happend ? did we reverse the one who is done ?
 {
-	ra(a);
-	rb(b);
+	if (!(!ra(a, 0) || !rb(b, 0)))
+		return (0);
+	if (bench)
+		return (write(1,"ra\n", 3) != 0);  
+	return (1);
 }

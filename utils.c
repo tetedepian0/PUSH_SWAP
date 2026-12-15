@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 14:16:02 by emmrober          #+#    #+#             */
-/*   Updated: 2026/12/10 18:50:57 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/12/15 12:49:43 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,4 +35,14 @@ long int	ft_atol(const char *nptr)
 		i++;
 	}
 	return (nbr * signe);
+}
+
+int	ft_strcmp(const char *s1, const char *s2)
+{
+	while (*s1 && *s2)
+	{
+		if (*s1++ != *s2++)
+			break ;
+	}
+	return ((unsigned char) *s1 - (unsigned char) *s2);
 }
