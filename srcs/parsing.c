@@ -6,28 +6,45 @@
 /*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:43:14 by emmrober          #+#    #+#             */
-/*   Updated: 2026/12/15 18:23:57 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/12/15 19:05:25 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static void	is_strategy(char *str, t_args *args)
+static int	is_strategy(char *str, t_args *args)
 {
 	if (ft_strncmp("--simple", str, ft_strlen(str)) == 0)
+	{
 		args->strat = 1;
+		return (1);
+	}
 	if (ft_strncmp("--medium", str, ft_strlen(str)) == 0)
+	{
 		args->strat = 2;
+		return (1);
+	}
 	if (ft_strncmp("--complex", str, ft_strlen(str)) == 0)
+	{
 		args->strat = 3;
+		return (1);
+	}
 	if (ft_strncmp("--adaptive", str, ft_strlen(str)) == 0)
+	{
 		args->strat = 4;
+		return (1);
+	}
+	return (0);
 }
 
-static void	is_bench(char *str, t_args *args)
+static int	is_bench(char *str, t_args *args)
 {
 	if (ft_strncmp("--bench", str, ft_strlen(str)) == 0)
+	{
 		args->bench = 1;
+		return (1);
+	}
+	return (0);
 }
 
 void	print_prompt(int ac, char **av) // if no int, give the prompt back
@@ -65,25 +82,22 @@ void	print_prompt(int ac, char **av) // if no int, give the prompt back
 // 	}
 // 	return (1);
 // }
-static int	is_int()
+static int	args_is_ok()
 {
 	
 }
 
 int	parsing(int	ac, char **av)
 {
-	int	y;
+	char	*joined;
+	char	**splited;
 	t_args	*args;
 	
 	args = malloc(sizeof(t_args));
 	if (!args)
 		return (0);
-	y = 1;
-	while (y < ac)
-	{
-		is_strategy(av[y], args);
-		is_bench(av[y], args);
-		y++;
-	}
+	joined = ft_strjoin((ac - 1), &av[1], " ");
+	splited = ft_split(joined, " \t\n\v\f\r");
+	args_is_ok(splited, args);
 	return (1);
 }

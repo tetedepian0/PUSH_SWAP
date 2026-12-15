@@ -6,7 +6,7 @@
 /*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/31 13:37:45 by emmrober          #+#    #+#             */
-/*   Updated: 2026/08/06 11:19:01 by emmrober         ###   ########lyon.fr   */
+/*   Updated: 2026/12/15 18:28:12 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,22 +77,3 @@ char	*ft_strjoin(int size, char **strs, char *sep)
 	join[i] = '\0';
 	return (join);
 }
-/*
-#include <stdio.h>
-
-int	main(void)
-{
-	char	*strs[6] = {"le PoWAAAAaaaaAAAaaaAAAA", "le poisson steve", 
-"il est oraaaaaaaaaaaangeeeee", "il a des bras", 
-"et des jambes", "le poisson steve !"};
-	char	*sep = " ";
-	char	*join;
-	int	size = 6;
-	join = ft_strjoin(size, strs, sep);
-	if (join == NULL)
-		return (printf("NULL"), 0);
-	printf("%s\n", join);
-	free (join);
-	return(0);
-}
-*/
