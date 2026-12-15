@@ -6,11 +6,11 @@
 /*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:33:58 by emmrober          #+#    #+#             */
-/*   Updated: 2026/12/15 13:55:11 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:02:38 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 int	sa(t_stack *a, int bench)
 {

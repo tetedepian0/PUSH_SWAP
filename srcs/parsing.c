@@ -6,11 +6,11 @@
 /*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:43:14 by emmrober          #+#    #+#             */
-/*   Updated: 2026/12/15 16:47:27 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:23:57 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 static void	is_strategy(char *str, t_args *args)
 {

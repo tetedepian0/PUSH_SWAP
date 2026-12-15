@@ -11,7 +11,7 @@
 /* ************************************************************************** */
 
 #include <unistd.h>
-#include "push_swap.h"
+#include "../push_swap.h"
 
 int		move_stack(char *rules, int bench, t_stack *a, t_stack *b)
 {
@@ -46,7 +46,7 @@ int	main(int ac, char **av)
 	t_stack *b = create_stack();
 	int	bench = 1;
 	
-	// move_stack("sa", bench, a, b);
+	move_stack("sa", bench, a, b);
 	write(1, "stack a = {\n",12);
 	write_stack(a);
 	write(1,"\n", 1);

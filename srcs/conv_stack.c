@@ -6,11 +6,11 @@
 /*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:31:55 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/15 16:24:11 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:23:51 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 t_stack	*conv_stack(char	**p_string, int argc)
 {

@@ -6,11 +6,11 @@
 /*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 13:55:18 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/14 18:03:05 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:02:38 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 int	free_stack(t_stack *stack)
 {
