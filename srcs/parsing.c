@@ -6,7 +6,7 @@
 /*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:43:14 by emmrober          #+#    #+#             */
-/*   Updated: 2026/12/15 19:05:25 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/12/16 20:06:04 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,33 +58,48 @@ void	print_prompt(int ac, char **av) // if no int, give the prompt back
 	ft_putchar_fd('\n', 2);
 }
 
-// static int	is_int(char *str)
-// {
-// 	int		y;
-// 	int		x;
-// 	long	ln;
-	
-// 	y = 0;
-// 	while (y < ac)
-// 	{
-// 		x = 0;
-// 		if (str_is_int(av[y]) == 0)
-// 			return (0);
-// 		if (ft_strlen(av[y]) > 11)
-// 			return (0);
-// 		else if (ft_strlen(av[y]) >= 10)
-// 		{
-// 			ln = ft_atol(av[y]);
-// 			if (ln > 2147483648 || ln < -2147483647)
-// 				return (0);
-// 		}
-// 		y++;
-// 	}
-// 	return (1);
-// }
-static int	args_is_ok()
+static int	is_int(char *str)
 {
+	int		i;
+	long	ln;
 	
+	i = 0;
+	while (str[i] && (str[i] >= '0' && str[i] <= '9'))
+		i++;
+	if (str[i] != '\0')
+		return (0);
+	if (ft_strlen(str) > 11)
+		return (0);
+	else if (ft_strlen(str) >= 10)
+	{
+		ln = ft_atol(str);
+		if (ln > 2147483648 || ln < -2147483647)
+			return (0);
+	}
+	return (1);
+}
+
+static int	args_is_ok(char **strs, t_args *args)
+{
+	int	y;
+	
+	y = 0;
+	while (strs[y])
+	{
+		if (is_int(strs[y]) == 0)
+		{
+			if (is_strategy(strs[y], args) == 0)
+			{
+				if (is_bench(strs[y], args) == 0)
+				{
+					error_handler();
+					return (0);
+				}
+			}
+		}
+		y++;
+	}
+	return (1);
 }
 
 int	parsing(int	ac, char **av)
@@ -98,6 +113,11 @@ int	parsing(int	ac, char **av)
 		return (0);
 	joined = ft_strjoin((ac - 1), &av[1], " ");
 	splited = ft_split(joined, " \t\n\v\f\r");
-	args_is_ok(splited, args);
+	if (args_is_ok(splited, args) == 0)
+	{
+		//free join/split if fails in args_is_ok
+		error_handler();
+		return (0);
+	}
 	return (1);
 }
