@@ -13,6 +13,7 @@ SRCS =\
 		error_handler.c\
 		free_types.c\
 		parsing.c\
+		parsing_utils.c\
 		conv_stack.c\
 		stack.c\
 		utils.c\
@@ -50,8 +51,8 @@ fclean: clean
 re: fclean all
 
 run: $(NAME)
-	valgrind ./$(NAME) 1 2 3 4 5
-	./$(NAME) 1 2 3 4 5
+	@valgrind ./$(NAME) 1 2 3 4 5
+	@./$(NAME) --simple
 
 .PHONY: all clean fclean re run
 

@@ -6,7 +6,7 @@
 /*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:31:55 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/15 18:23:51 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/12/17 14:38:01 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 t_stack	*conv_stack(char	**p_string, int argc)
 {
 	t_stack	*stack;
-	size_t		i_str;
+	int		i_str;
 	int			b_node;
 	int			node_number;
 	
@@ -26,7 +26,7 @@ t_stack	*conv_stack(char	**p_string, int argc)
 		return (NULL);
 	stack->first = NULL;
 	stack->last = NULL;
-	i_str = (size_t)-1;
+	i_str = -1;
 	while(++i_str < argc - 1)
 	{
 		node_number = ft_atoi(p_string[i_str]);

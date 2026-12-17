@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   stack.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 11:26:13 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/15 16:02:38 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/15 18:23:40 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,18 @@ t_node	*new_node(int number)
 	new->number = number;
 	new->next = NULL;
 	return(new);
+}
+
+t_stack	*create_stack()
+{
+	t_stack	*new_stack;
+
+	new_stack = malloc(sizeof(t_stack));
+	if (!new_stack)
+		return(NULL);
+	new_stack->first = NULL;
+	new_stack->last = NULL;
+	return (new_stack);
 }
 
 t_node	*steal_first_node(t_stack *stack)

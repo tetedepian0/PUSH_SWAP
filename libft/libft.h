@@ -6,7 +6,7 @@
 /*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 15:20:37 by emmrober          #+#    #+#             */
-/*   Updated: 2026/12/15 15:05:23 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/12/17 14:29:08 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ int				ft_atoi(const char *nptr);
 void			*ft_calloc(size_t nmemb, size_t size);
 char			*ft_strdup(const char *s);
 char			*ft_substr(const char *s, unsigned int start, size_t len);
-char			*ft_strjoin(const char *s1, const char *s2);
+char			*ft_strjoin(int size, char **strs, char *sep);
 char			*ft_strtrim(const char *s1, const char *set);
 char			**ft_split(const char *s, char *charset);
 char			*ft_itoa(int n);
