@@ -1,7 +1,19 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   error_handler.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/16 17:55:49 by nathanma          #+#    #+#             */
+/*   Updated: 2026/12/16 17:56:15 by nathanma         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../push_swap.h"
 
-void	*error_handler()
+void	*error_handler(void)
 {
 	write(2, "Error\n", 6);
-	return(NULL);
+	return (NULL);
 }

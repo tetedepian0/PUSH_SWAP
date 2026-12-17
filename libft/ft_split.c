@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 16:17:38 by emmrober          #+#    #+#             */
-/*   Updated: 2026/12/15 15:25:54 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/12/17 12:40:06 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,17 +40,16 @@ static int	ft_count(const char *str, char *charset, int i)
 			i++;
 			count++;
 		}
+		return (count);
 	}
-	else if (i < 0)
+	while (str[j])
 	{
-		while (str[j])
-		{
-			if (j > 0 && is_charset(charset, str[j]) == 1 && is_charset(charset, str[j + 1]) == 0)
-				count++;
-			if (str[j + 1] == '\0' && is_charset(charset, str[j]) == 0)
-				count++;
-			j++;
-		}
+		if (j > 0 && is_charset(charset, str[j]) == 1
+			&& is_charset(charset, str[j + 1]) == 0)
+			count++;
+		if (str[j + 1] == '\0' && is_charset(charset, str[j]) == 0)
+			count++;
+		j++;
 	}
 	return (count);
 }

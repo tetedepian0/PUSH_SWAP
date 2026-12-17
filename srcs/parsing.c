@@ -3,14 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:43:14 by emmrober          #+#    #+#             */
-/*   Updated: 2026/12/17 12:02:29 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/12/17 12:49:55 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
+#include "../parse.h"
 
 static int	is_strategy(char *str, t_args *args)
 {
@@ -62,7 +63,7 @@ static int	is_int(char *str)
 {
 	int		i;
 	long	ln;
-	
+
 	i = 0;
 	while (str[i] && (str[i] >= '0' && str[i] <= '9'))
 		i++;
@@ -90,12 +91,12 @@ static int	is_double(char **strs)
 	{
 		y++;
 		itmp = y;
-		temp = strs[y++]
+		temp = strs[y++];
 		while (strs[y])
 		{
 			if (ft_strcmp(temp, strs[y]) == 0)
 				return (0);
-			y++
+			y++;
 		}
 	}
 	return (1);
@@ -104,7 +105,7 @@ static int	is_double(char **strs)
 static int	args_is_ok(char **strs, t_args *args)
 {
 	int	y;
-	
+
 	y = 0;
 	while (strs[y])
 	{
@@ -121,12 +122,12 @@ static int	args_is_ok(char **strs, t_args *args)
 	return (1);
 }
 
-int	parsing(int	ac, char **av)
+int	parsing(int ac, char **av) // not the same than header 
 {
 	char	*joined;
 	char	**splited;
 	t_args	*args;
-	
+
 	args = malloc(sizeof(t_args));
 	if (!args)
 		return (0);
@@ -134,7 +135,7 @@ int	parsing(int	ac, char **av)
 	splited = ft_split(joined, " \t\n\v\f\r");
 	if (args_is_ok(splited, args) == 0 || is_double(splited) == 0)
 	{
-		//free join/split if fails in args_is_ok
+// free join/split if fails in args_is_ok
 		error_handler();
 		return (0);
 	}

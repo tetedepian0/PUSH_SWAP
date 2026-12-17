@@ -3,18 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 14:16:02 by emmrober          #+#    #+#             */
-/*   Updated: 2026/12/15 16:42:32 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:20:49 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 long int	ft_atol(const char *nptr)
 {
-	int	i;
+	int			i;
 	long int	nbr;
-	int	signe;
+	int			signe;
 
 	i = 0;
 	nbr = 0;
@@ -47,7 +47,7 @@ int	ft_strcmp(const char *s1, const char *s2)
 	return ((unsigned char) *s1 - (unsigned char) *s2);
 }
 
-int	ft_atoi(const char *nptr, int *nbr)
+int	set_atoi(const char *nptr, int *nbr)
 {
 	int	i;
 	int	signe;

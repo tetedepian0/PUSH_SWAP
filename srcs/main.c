@@ -4,16 +4,16 @@
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
-/*              rules                                  +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 11:54:55 by emmrober          #+#    #+#             */
-/*   Updated: 2026/12/15 12:56:20 by nathanma         ###   ########.fr       */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/17 12:12:26 by nathanma          #+#    #+#             */
+/*   Updated: 2026/12/17 15:11:22 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <unistd.h>
 #include "../push_swap.h"
 
-int		move_stack(char *rules, int bench, t_stack *a, t_stack *b)
+int	move_stack(char *rules, int bench, t_stack *a, t_stack *b)
 {
 	if (ft_strcmp(rules, "sa"))
 		return (sa(a, bench));
@@ -22,9 +22,9 @@ int		move_stack(char *rules, int bench, t_stack *a, t_stack *b)
 	if (ft_strcmp(rules, "ss"))
 		return (ss(a, b, bench));
 	if (ft_strcmp(rules, "pa"))
-		return (pa(a ,b, bench));
+		return (pa(a, b, bench));
 	if (ft_strcmp(rules, "pb"))
-		return (pb(a , b, bench));
+		return (pb(a, b, bench));
 	if (ft_strcmp(rules, "ra"))
 		return (ra(a, bench));
 	if (ft_strcmp(rules, "rb"))
@@ -40,23 +40,39 @@ int		move_stack(char *rules, int bench, t_stack *a, t_stack *b)
 	return (0);
 }
 
+// int	main(int ac, char **av)
+// {
+// 	t_stack	*a;
+// 	t_stack	*b;
+// 	int		bench;
+
+// 	bench = 1;
+// 	a = conv_stack(&av[1], ac);
+// 	b = create_stack();
+// 	move_stack("sa", bench, a, b);
+// 	write(1, "stack a = {\n", 12);
+// 	write_stack(a);
+// 	write(1, "\n", 1);
+// 	write(1, "}\n", 2);
+// 	free_stack(a);
+// 	write(1, "stack b = {\n", 13);
+// 	write_stack(b);
+// 	write(1, "\n", 1);
+// 	write(1, "}\n", 2);
+// 	free_stack(b);
+// 	return (0);
+// }
+
 int	main(int ac, char **av)
 {
-	t_stack *a = conv_stack(&av[1], ac);
-	t_stack *b = create_stack();
-	int	bench = 1;
-	
-	move_stack("sa", bench, a, b);
-	write(1, "stack a = {\n",12);
+	t_stack	*a;
+	// t_stack	*b;
+	int		bench;
+
+	bench = 1;
+	a = conv_stack(&av[1], ac);
+	// b = create_stack();
 	write_stack(a);
-	write(1,"\n", 1);
-	write(1, "}\n", 2);
-	free_stack(a);
-	write(1, "stack b = {\n", 12); 
-	write_stack(b);
-	write(1,"\n", 1);
-	write(1, "}\n", 2);
-	free_stack(b);
+	__builtin_printf("\n\n%f", compute_disorder(*a));
 	return (0);
 }
-

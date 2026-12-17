@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   conv_stack.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:31:55 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/15 18:23:51 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:24:14 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,27 +14,33 @@
 
 t_stack	*conv_stack(char	**p_string, int argc)
 {
-	t_stack	*stack;
-	size_t		i_str;
+	t_stack		*stack;
+	int			i_str;
 	int			b_node;
 	int			node_number;
-	
+
 	if (!p_string || !*p_string)
-		return(error_handler());
+		return (error_handler());
+
 	stack = malloc(sizeof(t_stack));
+
 	if (!stack)
 		return (NULL);
+
 	stack->first = NULL;
 	stack->last = NULL;
-	i_str = (size_t)-1;
-	while(++i_str < argc - 1)
+	
+	i_str = -1;
+	while (++i_str < argc - 1)
 	{
-		node_number = ft_atoi(p_string[i_str]);
+		__builtin_printf("caca str = %s caca\n", p_string[i_str]);
+		set_atoi(p_string[i_str], &node_number);
+		__builtin_printf("caca node number = %d caca\n", node_number);
 		b_node = add_end_node(stack, new_node(node_number));
-		if(!b_node && free_stack(stack))
+		if (!b_node && free_stack(stack))
 			return (NULL);
 	}
-	return(stack);
+	return (stack);
 }
 
 int	write_stack(t_stack	*stack)
@@ -45,18 +51,20 @@ int	write_stack(t_stack	*stack)
 		return (-1);
 	if (!stack->first)
 		return (0);
+	write(1, "{\n", 2);
 	cursor = stack->first;
-	write(1,"\t", 1);
+	write(1, "\t", 1);
 	write_node(*cursor);
 	if (!cursor)
 		return (1);
 	cursor = cursor->next;
-	while(cursor != stack->last->next)
+	while (cursor != stack->last->next)
 	{
-		write(1,"\t", 1);
+		write(1, "\t", 1);
 		write_node(*cursor);
 		cursor = cursor->next;
 	}
+	write(1, "}\n", 2);
 	return (1);
 }
 
