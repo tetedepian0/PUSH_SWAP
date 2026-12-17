@@ -6,7 +6,7 @@
 /*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:31:55 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/17 17:19:18 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/17 22:10:39 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ t_stack	*conv_stack(char	**p_string, int argc)
 	if (!stack)
 		return (NULL);
 	i_str = -1;
-	while (++i_str < argc - 1)
+	while (++i_str < argc)
 	{
 		if (p_string[i_str][0] != '-' && set_atoi(p_string[i_str], &node_number))
 			add_end_node(stack, new_node(node_number));

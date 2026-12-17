@@ -50,9 +50,9 @@ fclean: clean
 
 re: fclean all
 
+#@valgrind ./$(NAME) 1 2 3 4 5
 run: $(NAME)
-	@valgrind ./$(NAME) 1 2 3 4 5
-	@./$(NAME) 1 2 3 4 5
+	@./$(NAME) 1 2 3 5 a
 
 .PHONY: all clean fclean re run
 

@@ -6,7 +6,7 @@
 /*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 12:12:26 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/17 17:29:19 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/17 22:10:46 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,13 +49,7 @@ int	main(int ac, char **av)
 	
 	if (!parsing(ac, av, &args))
 		return (1);
-	// int i = 0;
-	// while (args.splited[i])
-	// {
-	// 	printf("|%s|\n", args.splited[i]);
-	// 	i++;
-	// }
-	a = conv_stack(&av[1], ac);
+	a = conv_stack(&av[1], ac - 1);
 	b = create_stack();
 	if (a == NULL || b == NULL)
 		return (free_stack(a) && free_stack(b));
@@ -64,13 +58,15 @@ int	main(int ac, char **av)
 	write(1, "\n", 1);
 	write(1, "}\n", 2);
 	free_stack(a);
-	write(1, "stack b = {\n", 13);
-	write_stack(b);
-	write(1, "\n", 1);
-	write(1, "}\n", 2);
-	free_stack(b);
 	return (0);
 }
+
+	// int i = 0;
+	// while (args.splited[i])
+	// {
+	// 	printf("|%s|\n", args.splited[i]);
+	// 	i++;
+	// }
 
 // int	main(int ac, char **av)
 // {

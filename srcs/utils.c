@@ -6,7 +6,7 @@
 /*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 14:16:02 by emmrober          #+#    #+#             */
-/*   Updated: 2026/12/17 16:48:42 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/17 21:54:38 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ int	set_atoi(const char *nptr, int *nbr)
 		*nbr += nptr[i] - 48;
 		i++;
 	}
-	if (!(nptr[i] >= '0' && nptr[i] <= '9'))
+	if (nptr[i] != '\0')
 		return (0);
 	*nbr *= signe;
 	return (1);
