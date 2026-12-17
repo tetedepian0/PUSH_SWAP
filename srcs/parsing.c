@@ -6,7 +6,7 @@
 /*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:43:14 by emmrober          #+#    #+#             */
-/*   Updated: 2026/12/16 20:06:04 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/12/17 12:02:29 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,6 +79,28 @@ static int	is_int(char *str)
 	return (1);
 }
 
+static int	is_double(char **strs)
+{
+	char	*temp;
+	int		itmp;
+	int		y;
+
+	y = -1;
+	while (temp)
+	{
+		y++;
+		itmp = y;
+		temp = strs[y++]
+		while (strs[y])
+		{
+			if (ft_strcmp(temp, strs[y]) == 0)
+				return (0);
+			y++
+		}
+	}
+	return (1);
+}
+
 static int	args_is_ok(char **strs, t_args *args)
 {
 	int	y;
@@ -91,10 +113,7 @@ static int	args_is_ok(char **strs, t_args *args)
 			if (is_strategy(strs[y], args) == 0)
 			{
 				if (is_bench(strs[y], args) == 0)
-				{
-					error_handler();
 					return (0);
-				}
 			}
 		}
 		y++;
@@ -113,7 +132,7 @@ int	parsing(int	ac, char **av)
 		return (0);
 	joined = ft_strjoin((ac - 1), &av[1], " ");
 	splited = ft_split(joined, " \t\n\v\f\r");
-	if (args_is_ok(splited, args) == 0)
+	if (args_is_ok(splited, args) == 0 || is_double(splited) == 0)
 	{
 		//free join/split if fails in args_is_ok
 		error_handler();
