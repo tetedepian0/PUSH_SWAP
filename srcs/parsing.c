@@ -6,48 +6,14 @@
 /*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:43:14 by emmrober          #+#    #+#             */
-/*   Updated: 2026/12/17 12:02:29 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:26:10 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
+#include "../parse.h"
 
-static int	is_strategy(char *str, t_args *args)
-{
-	if (ft_strncmp("--simple", str, ft_strlen(str)) == 0)
-	{
-		args->strat = 1;
-		return (1);
-	}
-	if (ft_strncmp("--medium", str, ft_strlen(str)) == 0)
-	{
-		args->strat = 2;
-		return (1);
-	}
-	if (ft_strncmp("--complex", str, ft_strlen(str)) == 0)
-	{
-		args->strat = 3;
-		return (1);
-	}
-	if (ft_strncmp("--adaptive", str, ft_strlen(str)) == 0)
-	{
-		args->strat = 4;
-		return (1);
-	}
-	return (0);
-}
-
-static int	is_bench(char *str, t_args *args)
-{
-	if (ft_strncmp("--bench", str, ft_strlen(str)) == 0)
-	{
-		args->bench = 1;
-		return (1);
-	}
-	return (0);
-}
-
-void	print_prompt(int ac, char **av) // if no int, give the prompt back
+static void	print_prompt(int ac, char **av)
 {
 	while (ac--)
 	{
@@ -56,49 +22,6 @@ void	print_prompt(int ac, char **av) // if no int, give the prompt back
 			ft_putchar_fd(' ', 2);
 	}
 	ft_putchar_fd('\n', 2);
-}
-
-static int	is_int(char *str)
-{
-	int		i;
-	long	ln;
-	
-	i = 0;
-	while (str[i] && (str[i] >= '0' && str[i] <= '9'))
-		i++;
-	if (str[i] != '\0')
-		return (0);
-	if (ft_strlen(str) > 11)
-		return (0);
-	else if (ft_strlen(str) >= 10)
-	{
-		ln = ft_atol(str);
-		if (ln > 2147483648 || ln < -2147483647)
-			return (0);
-	}
-	return (1);
-}
-
-static int	is_double(char **strs)
-{
-	char	*temp;
-	int		itmp;
-	int		y;
-
-	y = -1;
-	while (temp)
-	{
-		y++;
-		itmp = y;
-		temp = strs[y++]
-		while (strs[y])
-		{
-			if (ft_strcmp(temp, strs[y]) == 0)
-				return (0);
-			y++
-		}
-	}
-	return (1);
 }
 
 static int	args_is_ok(char **strs, t_args *args)
@@ -121,6 +44,20 @@ static int	args_is_ok(char **strs, t_args *args)
 	return (1);
 }
 
+static void	free_join_split(char **splited, char *joined)
+{
+	int	y;
+
+	y = 0;
+	free(joined);
+	while (splited[y])
+	{
+		free(splited[y]);
+		y++;
+	}
+	free(splited);
+}
+
 int	parsing(int	ac, char **av)
 {
 	char	*joined;
@@ -134,8 +71,14 @@ int	parsing(int	ac, char **av)
 	splited = ft_split(joined, " \t\n\v\f\r");
 	if (args_is_ok(splited, args) == 0 || is_double(splited) == 0)
 	{
-		//free join/split if fails in args_is_ok
+		free_join_split(splited,joined);
 		error_handler();
+		return (0);
+	}
+	if (is_prompt(splited) == 0)
+	{
+		free_join_split(splited,joined);
+		print_prompt(ac, av);
 		return (0);
 	}
 	return (1);
