@@ -6,7 +6,7 @@
 /*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:31:55 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/17 15:24:14 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/17 16:20:17 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 t_stack	*conv_stack(char	**p_string, int argc)
 {
-	t_stack		*stack;
-	int			i_str;
+	t_stack	*stack;
+	int		i_str;
 	int			b_node;
 	int			node_number;
 

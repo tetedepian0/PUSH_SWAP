@@ -6,12 +6,13 @@
 /*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 12:12:26 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/17 15:11:22 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/17 16:20:38 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <unistd.h>
 #include "../push_swap.h"
+#include "../parse.h"
 
 int	move_stack(char *rules, int bench, t_stack *a, t_stack *b)
 {

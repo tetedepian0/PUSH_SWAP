@@ -6,7 +6,7 @@
 /*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 11:26:16 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/17 15:25:07 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/17 16:19:39 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,12 +62,8 @@ int			free_stack(t_stack *stack);
 float		compute_disorder(t_stack stack);
 void		*error_handler(void);
 
-// check in this order: bench -> strat -> int
-int			parsing(int ac, char **av, int *strat, int *bench);
-long int	ft_atol(const char *nptr);
+int			move_stack(char *strategy, int benchmark_mode, t_stack *a, t_stack *b);
 int			set_atoi(const char *nptr, int *nbr);
-int			move_stack(char *strategy, int bench, t_stack *a, t_stack *b);
-
 //	utils
 int			ft_strcmp(char *s1, char *s2);
 
