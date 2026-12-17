@@ -6,7 +6,7 @@
 /*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 11:26:16 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/17 16:19:39 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/17 17:29:57 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 # include "libft/libft.h"
 # include <stdlib.h>
 # include <unistd.h>
+#include <stdio.h>//TODO remove
 
 //		structs
 typedef struct s_node

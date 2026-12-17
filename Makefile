@@ -52,7 +52,7 @@ re: fclean all
 
 run: $(NAME)
 	@valgrind ./$(NAME) 1 2 3 4 5
-	@./$(NAME) --simple
+	@./$(NAME) 1 2 3 4 5
 
 .PHONY: all clean fclean re run
 

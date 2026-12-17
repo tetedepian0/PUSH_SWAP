@@ -6,7 +6,7 @@
 /*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:43:14 by emmrober          #+#    #+#             */
-/*   Updated: 2026/12/17 16:22:16 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/17 17:29:13 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,12 +44,11 @@ static int	args_is_ok(char **strs, t_args *args)
 	return (1);
 }
 
-static void	free_join_split(char **splited, char *joined)
+void	free_split(char **splited)
 {
 	int	y;
 
 	y = 0;
-	free(joined);
 	while (splited[y])
 	{
 		free(splited[y]);
@@ -58,26 +57,31 @@ static void	free_join_split(char **splited, char *joined)
 	free(splited);
 }
 
-int	parsing(int	ac, char **av)
+int	parsing(int	ac, char **av, t_args *args)
 {
 	char	*joined;
-	char	**splited;
-	t_args	*args;
 
 	args = malloc(sizeof(t_args));
 	if (!args)
 		return (0);
 	joined = ft_strjoin((ac - 1), &av[1], " ");
-	splited = ft_split(joined, " \t\n\v\f\r");
-	if (args_is_ok(splited, args) == 0 || is_double(splited) == 0)
+	args->splited = ft_split(joined, " \t\n\v\f\r");
+	// int i = 0;
+	// while (args->splited[i])
+	// {
+	// 	printf("%s\n", args->splited[i]);
+	// 	i++;
+	// }
+	free(joined);
+	if (!args_is_ok(args->splited, args) || !is_double(args->splited))
 	{
-		free_join_split(splited,joined);
+		free_split(args->splited);
 		error_handler();
 		return (0);
 	}
-	if (is_prompt(splited) == 0)
+	if (!is_prompt(args->splited))
 	{
-		free_join_split(splited,joined);
+		free_split(args->splited);
 		print_prompt(ac, av);
 		return (0);
 	}

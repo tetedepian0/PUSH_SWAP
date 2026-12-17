@@ -6,7 +6,7 @@
 /*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:31:55 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/17 16:20:17 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/17 17:19:18 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,29 +16,21 @@ t_stack	*conv_stack(char	**p_string, int argc)
 {
 	t_stack	*stack;
 	int		i_str;
-	int			b_node;
-	int			node_number;
+	int		node_number;
 
 	if (!p_string || !*p_string)
-		return (error_handler());
-
-	stack = malloc(sizeof(t_stack));
-
+	{
+		write(2,"error : stack unitialized!", 26);
+		return (NULL);
+	}
+	stack = create_stack();
 	if (!stack)
 		return (NULL);
-
-	stack->first = NULL;
-	stack->last = NULL;
-	
 	i_str = -1;
 	while (++i_str < argc - 1)
 	{
-		__builtin_printf("caca str = %s caca\n", p_string[i_str]);
-		set_atoi(p_string[i_str], &node_number);
-		__builtin_printf("caca node number = %d caca\n", node_number);
-		b_node = add_end_node(stack, new_node(node_number));
-		if (!b_node && free_stack(stack))
-			return (NULL);
+		if (p_string[i_str][0] != '-' && set_atoi(p_string[i_str], &node_number))
+			add_end_node(stack, new_node(node_number));
 	}
 	return (stack);
 }
