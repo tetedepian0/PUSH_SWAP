@@ -6,7 +6,7 @@
 /*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 13:19:18 by emmrober          #+#    #+#             */
-/*   Updated: 2026/12/17 15:25:21 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/12/18 13:13:34 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,8 @@
 
 int	is_strategy(char *str, t_args *args)
 {
+	if (args->strat != 0)
+		return (0);
 	if (ft_strncmp("--simple", str, ft_strlen(str)) == 0)
 	{
 		args->strat = 1;
@@ -40,6 +42,8 @@ int	is_strategy(char *str, t_args *args)
 
 int	is_bench(char *str, t_args *args)
 {
+	if (args->bench != 0)
+		return (0);
 	if (ft_strncmp("--bench", str, ft_strlen(str)) == 0)
 	{
 		args->bench = 1;
@@ -54,7 +58,9 @@ int	is_int(char *str)
 	long	ln;
 	
 	i = 0;
-	while (str[i] && ((str[i] >= '0' && str[i] <= '9') || str[i] == '-'))
+	if (str[0] == '-')
+		i++;
+	while (str[i] && (str[i] >= '0' && str[i] <= '9'))
 		i++;
 	if (str[i] != '\0')
 		return (0);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:43:14 by emmrober          #+#    #+#             */
-/*   Updated: 2026/12/17 22:15:54 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/18 13:10:44 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,13 +33,11 @@ static int	args_is_ok(char **strs, t_args *args)
 	{
 		if (!is_int(strs[y]))
 		{
-			if (is_strategy(strs[y], args))
+			if (!is_strategy(strs[y], args))
 			{
-				if (!strs[y] && is_strategy(strs[y+1], args))
+				if (!is_bench(strs[y], args))
 					return (0);
 			}
-			else if (!is_bench(strs[y], args) && y < 2)
-				return (0);
 		}
 		y++;
 	}
