@@ -6,7 +6,7 @@
 /*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:00:10 by emmrober          #+#    #+#             */
-/*   Updated: 2026/12/17 12:32:39 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/18 15:36:58 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ int	ra(t_stack *a, int bench)
 		return (0);
 	a->first = a->first->next;
 	a->last = a->last->next;
-	if (bench)
+	if (!bench)
 		write(1, "ra\n", 3);
 	return (1);
 }
@@ -29,7 +29,7 @@ int	rb(t_stack *b, int bench)
 		return (0);
 	b->first = b->first->next;
 	b->last = b->last->next;
-	if (bench)
+	if (!bench)
 		write(1, "rb\n", 3);
 	return (1);
 }
@@ -40,7 +40,7 @@ int	rr(t_stack *a, t_stack *b, int bench)
 {
 	if (!(!ra(a, 0) || !rb(b, 0)))
 		return (0);
-	if (bench)
+	if (!bench)
 		write(1, "ra\n", 3);
 	return (1);
 }

@@ -6,7 +6,7 @@
 /*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 13:50:49 by emmrober          #+#    #+#             */
-/*   Updated: 2026/12/17 17:29:48 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/18 16:09:05 by nathanma         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,5 +30,6 @@ int			is_double(char **strs);
 int			is_prompt(char **splited);
 void		free_split(char **splited);
 long int	ft_atol(const char *nptr);
+
 
 #endif
