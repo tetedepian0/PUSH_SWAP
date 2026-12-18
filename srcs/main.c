@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 12:12:26 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/17 22:10:46 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/18 13:02:57 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,10 +45,17 @@ int	main(int ac, char **av)
 {
 	t_stack	*a;
 	t_stack	*b;
-	t_args	args;
+	t_args	*args;
 	
-	if (!parsing(ac, av, &args))
+	args = malloc(sizeof(t_args));
+	if (!args)
 		return (1);
+	args->strat = 0;
+	args->bench = 0;
+	if (!parsing(ac, av, args))
+		return (1);
+	printf("behc = %i\n", args->bench);
+	printf("srat = %i\n", args->strat);
 	a = conv_stack(&av[1], ac - 1);
 	b = create_stack();
 	if (a == NULL || b == NULL)
