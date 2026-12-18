@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   conv_stack.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:31:55 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/17 22:10:39 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/18 13:12:49 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ t_stack	*conv_stack(char	**p_string, int argc)
 
 	if (!p_string || !*p_string)
 	{
-		write(2,"error : stack unitialized!", 26);
+		// write(2,"error : stack unitialized!", 26);
 		return (NULL);
 	}
 	stack = create_stack();

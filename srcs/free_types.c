@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   free_types.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nathanma <nathanma@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 13:55:18 by nathanma          #+#    #+#             */
-/*   Updated: 2026/12/16 18:03:28 by nathanma         ###   ########.fr       */
+/*   Updated: 2026/12/18 13:13:10 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,11 +29,11 @@ int	free_stack(t_stack *stack)
 		stack->first = stack->first->next;
 		write_node(*node_to_free);
 		free(node_to_free);
-		write(1, "	--> noeud free\n", 17);
+		// write(1, "	--> noeud free\n", 17);
 	}
 	write_node(*stack->first);
 	free(stack->first);
-	write(1, "	--> noeud free\n", 17);
+	// write(1, "	--> noeud free\n", 17);
 	free(stack);
 	return (1);
 }
